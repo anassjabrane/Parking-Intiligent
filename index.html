@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Parking Intelligent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6 font-sans">
+
+<h1 class="text-3xl font-bold text-center text-indigo-800 mb-6">
+  Parking Intelligent
+</h1>
+
+<!-- LES PLACES -->
+<div class="grid grid-cols-3 gap-5 mb-6 text-center">
+  <div class="bg-white p-4 rounded shadow">
+    <p class="text-gray-500">Places totales</p>
+    <p class="text-2xl font-bold">20</p>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <p class="text-gray-500">Disponibles</p>
+    <p id="available" class="text-2xl font-bold">20</p>
+  </div>
+  <div class="bg-white p-4 rounded shadow">
+    <p class="text-gray-500">Occupées</p>
+    <p id="occupied" class="text-2xl font-bold">0</p>
+  </div>
+</div>
+
+<!-- POUR AJOUTER DES VC -->
+<div class="bg-white p-6 rounded shadow max-w-md mx-auto mb-6">
+  <h2 class="text-xl font-semibold mb-4">Ajouter un véhicule</h2>
+  <input id="plate" type="text" placeholder="Immatriculation"
+    class="border p-2 rounded w-full mb-3">
+  <select id="type" class="border p-2 rounded w-full mb-3">
+    <option value="Voiture">Voiture</option>
+    <option value="Moto">Moto</option>
+    <option value="Camion">Camion</option>
+  </select>
+  <button onclick="addVehicle()"
+    class="bg-indigo-600 text-white px-4 py-2 rounded w-full hover:bg-indigo-700">
+    Enregistrer l’entrée
+  </button>
+</div>
+
+<!-- Parking -->
+<div id="parking" class="grid grid-cols-10 gap-2 max-w-xl mx-auto mb-6"></div>
+
+<!-- QUI SONT STATIONE  -->
+<div class="bg-white p-6 rounded shadow max-w-md mx-auto mb-6">
+  <h2 class="text-xl font-semibold mb-4">Véhicules stationnés</h2>
+  <ul id="list" class="space-y-2"></ul>
+</div>
+
+<!-- POUR CONFIRMER PAIEMENT -->
+<div id="payment"
+  class="hidden bg-white p-6 rounded shadow max-w-md mx-auto border-t-4 border-indigo-600">
+  <h2 class="text-xl font-semibold mb-4 text-indigo-700">Paiement</h2>
+  <p id="pay-info" class="mb-4"></p>
+  <button onclick="confirmPayment()"
+    class="bg-green-600 text-white px-4 py-2 rounded w-full hover:bg-green-700">
+    Confirmer le paiement
+  </button>
+</div>
+</body>
+</html>
